@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ground: #100d10;
+    --surface-slate: #171a1c;
+    --surface-card: #1d2022;
+    --ink: #fff8ed;
+    --ink-bright: #fcfcfa;
+    --mute: #c5b9b8;
+    --accent-mist: #c7cece;
+    --accent-copper: #e1b3aa;
+    --red: #fa4f43;
+    --red-select: #ca4737;
+    --line: rgb(255 239 232 / 0.18);
+    --display: 'Space Grotesk', 'Geist', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Geist', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-color: #100d10;
+    color: #fff8ed;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #100d10;
+    color: #fff8ed;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--display);
+  }
+}
+
+/* Exuvia Monospace Technical Labels */
+.exuvia-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.exuvia-diamond {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #fa4f43;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(250, 79, 67, 0.75);
+}
+
+/* Exuvia Pointer-Reactive Specular Rim System */
+.glass-control {
+  --mx: 25%;
+  --my: 0%;
+  --glass-angle: 135deg;
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-control::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0.48;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 45% 110% at var(--mx) var(--my), rgba(255, 255, 255, 0.92), transparent 80%),
+    conic-gradient(
+      from var(--glass-angle),
+      rgba(255, 255, 255, 0.85) 0deg,
+      rgba(255, 255, 255, 0.3) 52deg,
+      rgba(73, 98, 119, 0.28) 102deg,
+      rgba(255, 255, 255, 0.65) 137deg,
+      rgba(255, 255, 255, 0.85) 164deg,
+      rgba(255, 255, 255, 0.28) 218deg,
+      rgba(52, 76, 102, 0.28) 263deg,
+      rgba(255, 255, 255, 0.72) 313deg,
+      rgba(255, 255, 255, 0.85) 360deg
+    );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.25s ease;
+}
+
+.glass-control:hover::before {
+  opacity: 0.82;
+}
+
+.glass-control::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse 48% 120% at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 80%);
+  box-shadow: inset 0 -2px 3px rgba(32, 53, 73, 0.08);
+}
+
+/* Exuvia Signature Smoked Refractive Glass Cards */
+.liquid-glass {
+  --mx: 22%;
+  --my: 8%;
+  --glass-angle: 135deg;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    rgba(145, 170, 180, 0.11),
+    rgba(13, 23, 34, 0.56) 48%,
+    rgba(17, 29, 41, 0.68)
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 239, 232, 0.16);
+  box-shadow:
+    0 12px 36px -10px rgba(4, 10, 16, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(179, 214, 244, 0.14);
+}
+
+.liquid-glass-strong {
+  --mx: 22%;
+  --my: 8%;
+  --glass-angle: 135deg;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    148deg,
+    rgba(88, 109, 126, 0.18),
+    rgba(13, 21, 29, 0.82) 52%,
+    rgba(16, 13, 16, 0.90)
+  );
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 239, 232, 0.22);
+  box-shadow:
+    0 20px 50px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 2px rgba(179, 214, 244, 0.18);
+}
+
+/* Exuvia Optical Scan HUD Panel */
+.exuvia-hud-card {
+  position: relative;
+  background: linear-gradient(
+    148deg,
+    rgba(42, 54, 64, 0.42),
+    rgba(14, 19, 24, 0.72) 58%,
+    rgba(10, 13, 17, 0.84)
+  );
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 18px 44px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.14);
+}
+
+/* Atmospheric Exuvia Misty Overcast & Dark Lacquer Band */
+.circle-gradient-band {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 58% at 68% 26%, rgba(213, 219, 223, 0.24), transparent 68%),
+    radial-gradient(circle at 64% 40%, rgba(250, 79, 67, 0.15), transparent 44%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(73, 98, 119, 0.2), transparent 65%),
+    linear-gradient(148deg, #252b30 0%, #171a1c 45%, #111314 76%, #100d10 100%);
+  border-bottom: 1px solid rgba(255, 239, 232, 0.14);
+}
+
+/* Exuvia Metallic-Rim Frosted Feature Card */
+.circle-cream-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(35, 39, 42, 0.88), rgba(20, 22, 24, 0.92) 60%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 239, 232, 0.16);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.circle-cream-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c6675e, #e3d8c7);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+.circle-cream-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 179, 170, 0.42);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.circle-cream-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Exuvia Frosted Capsule Pill */
+.liquid-pill {
+  background: linear-gradient(
+    155deg,
+    rgba(199, 219, 230, 0.14),
+    rgba(10, 28, 42, 0.28) 58%,
+    rgba(175, 207, 225, 0.14)
+  );
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff8ed;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(4, 12, 20, 0.35);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-pill:hover {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(229, 240, 247, 0.14) 58%,
+    rgba(255, 255, 255, 0.20)
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Exuvia Luminous Frosted Ice Active State */
+.liquid-pill-ice {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(229, 240, 247, 0.78) 65%,
+    rgba(252, 255, 255, 0.88)
+  );
+  color: #10181e;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    inset 0 -2px 3px rgba(230, 243, 255, 0.65),
+    0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+/* Exuvia Primary Frosted Ice Glass Button */
+.liquid-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(229, 240, 247, 0.84) 65%,
+    rgba(252, 255, 255, 0.92)
+  );
+  color: #10181e;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    inset 0 -2px 3px rgba(230, 243, 255, 0.55),
+    0 8px 24px rgba(0, 0, 0, 0.38);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.liquid-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    0 14px 32px rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Exuvia Dark-Tinted Camera / Action Pill */
+.circle-btn-teal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(48, 62, 74, 0.86),
+    rgba(17, 30, 39, 0.92) 60%,
+    rgba(33, 48, 58, 0.88)
+  );
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: #f6f8f9;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(0, 0, 0, 0.42);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.circle-btn-teal:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250, 79, 67, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(250, 79, 67, 0.18);
+}
+
+/* Editorial Underline Nav Sweep */
+.circle-nav-link {
+  position: relative;
+}
+.circle-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #fa4f43, #fff8ed);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+.circle-nav-link:hover::after,
+.circle-nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.glass-hover {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Dotted Optical Guide Hairlines & Travelling Light Pulse */
+.exuvia-guide-line {
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.2) 0 1px,
+    transparent 1px 5px
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.exuvia-guide-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.55), rgba(250, 79, 67, 0.65), transparent);
+  animation: exuvia-pulse 9s ease-in-out infinite;
+}
+
+@keyframes exuvia-pulse {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* 3D Flashcard Flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Obsidian Lacquer Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #100d10;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 185, 184, 0.28);
+  border-radius: 9999px;
+  border: 2px solid #100d10;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 79, 67, 0.65);
+}

@@ -1,0 +1,13 @@
+{
+  "name": "luminalearn-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LuminaLearn - Liquid Glass Full-Stack AI Learning Platform with Node.js & React",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "start": "npm --prefix server start"
+  }
+}
