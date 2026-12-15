@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "LuminaLearn - Liquid Glass Full-Stack AI Learning Platform with Node.js & React",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",
+    "render-build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
     "test": "npm --prefix server test",
     "start": "npm --prefix server start"
   }

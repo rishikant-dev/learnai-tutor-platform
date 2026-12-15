@@ -43,13 +43,15 @@ export const helmetMiddleware = helmet({
 });
 
 function getAllowedOrigins() {
-  return [
+  const origins = [
     env.CLIENT_URL,
+    process.env.RENDER_EXTERNAL_URL,
     `http://localhost:${env.PORT}`,
     `http://127.0.0.1:${env.PORT}`,
     'http://localhost:5173',
     'http://127.0.0.1:5173',
-  ];
+  ].filter(Boolean);
+  return origins;
 }
 
 export const corsMiddleware = cors({
@@ -129,7 +131,9 @@ export function csrfOriginGuard(req, res, next) {
   if (!origin) {
     return next();
   }
-  if (!getAllowedOrigins().includes(origin)) {
+  const host = req.headers.host;
+  const sameHostOrigin = host && (origin === `https://${host}` || origin === `http://${host}`);
+  if (!sameHostOrigin && !getAllowedOrigins().includes(origin)) {
     return res.status(403).json({ error: 'Cross-origin state-changing request blocked by security policy.' });
   }
   return next();
